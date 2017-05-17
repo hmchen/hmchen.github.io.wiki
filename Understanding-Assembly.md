@@ -1,8 +1,8 @@
 ### x86_64 register calling convention
 
-There are 16 general purpose registers: RAX, RBX, RCX, RDX, RDI, RSP, RBP, R8 - R15
+There are 16 general purpose registers: RAX, RBX, RDX, RCX, RDI, RSP, RBP, R8 - R15
 
-The following registers are used as parameters when a function is called in x64 assembly.
+When a function is called in x64 assembly. The first six parameters are stored in registers. If there are more than six parameters, then the program's stack is used to pass in additional parameters to the function.
 
 | Description | Register |
 | --- | --- |
@@ -12,3 +12,17 @@ The following registers are used as parameters when a function is called in x64 
 | Fourth Argument | RCX |
 | Fifth Argument | R8 |
 | Sixth Argument | R9 |
+
+An example with NSLog
+```
+NSString *name = @"Zoltan";
+NSLog(@"Hello world, I am %@. I'm %d, and I live in %@.", name, 30, @"my father's basement");
+```
+can be translated to
+```
+RDI = @"Hello world, I am %@. I'm %d, and I live in %@.";
+RSI = @"Zoltan";
+RDX = 30;
+RCX = @"my father's basement";
+NSLog(RDI, RSI, RDX, RCX);
+```
