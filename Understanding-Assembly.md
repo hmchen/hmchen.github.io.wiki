@@ -52,3 +52,11 @@ RSI = "stringByAppendingString:"
 RDX = @"Clowns will eat me"
 objc_msgSend(@"Can't Sleep; ", "stringByAppendingString:", @"Clowns will eat me")
 ```
+
+### Swift and registers
+
+Swift and x64 follow the same calling conventions. RDI, RSI, RDX, RCX, R8 and R9 hold your first six parameters. Parameters after the sixth go on the stack.
+
+Two things to consider:
+1. Registers are not available in the Swift debugging context. You have to use the ObjC debugging context to print out registers, `expression -l objc -O --`
+1. Swift is not as dynamic as Objective-C, it's a good idea to explicitly cast memory addresses to the object you expect it to be.
