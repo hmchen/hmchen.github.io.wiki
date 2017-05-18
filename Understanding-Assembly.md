@@ -26,3 +26,16 @@ RDX = 30;
 RCX = @"my father's basement";
 NSLog(RDI, RSI, RDX, RCX);
 ```
+
+### Objective-C and registers
+
+When Objective-C executes a method call, the compiler will execute a C-function called **objc_msgSend** and add the first two parameters. The first will be a reference to the object that is to receive the message. The second is the selector, specifying the name of the method being called on the first parameter. Any arguments passed to the ObjC method will be store starting with RDX and so on.
+
+| Description | Register |
+| --- | --- |
+| Reference to message receiver | RDI |
+| Selector of the method | RSI |
+| First Argument | RDX |
+| Second Argument | RCX |
+| Third Argument | R8 |
+| Fourth Argument | R9 |
