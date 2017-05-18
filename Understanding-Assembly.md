@@ -4,6 +4,8 @@ There are 16 general purpose registers: RAX, RBX, RCX, RDX, RSI, RDI, RSP, RBP a
 
 When a function is called in x64 assembly. The first six parameters are stored in registers. If there are more than six parameters, then the program's stack is used to pass in additional parameters to the function.
 
+RAX is the designated register for return values from function. When you step-out of a function that returns a value. That value will be available in the RAX register.
+
 | Description | Register |
 | --- | --- |
 | First Argument | RDI |
@@ -12,6 +14,8 @@ When a function is called in x64 assembly. The first six parameters are stored i
 | Fourth Argument | RCX |
 | Fifth Argument | R8 |
 | Sixth Argument | R9 |
+|||
+| the return register | RAX |
 
 An example with NSLog
 ```
