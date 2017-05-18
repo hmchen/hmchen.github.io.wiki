@@ -1,6 +1,6 @@
 ### x86_64 register calling convention
 
-There are 16 general purpose registers: RAX, RDI, RSI, RDX, RCX, RSP, RBP and R8 through R15
+There are 16 general purpose registers: RAX, RBX, RCX, RDX, RSI, RDI, RSP, RBP and R8 through R15.
 
 When a function is called in x64 assembly. The first six parameters are stored in registers. If there are more than six parameters, then the program's stack is used to pass in additional parameters to the function.
 
