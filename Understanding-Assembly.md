@@ -48,7 +48,7 @@ An example with NSString
 NSString *helloWorldString = [@"Can't Sleep; " stringByAppendingString:@"Clowns will eat me"];
 
 RDI = @"Can't Sleep; "
-RDI = "stringByAppendingString:"
+RSI = "stringByAppendingString:"
 RDX = @"Clowns will eat me"
 objc_msgSend(@"Can't Sleep; ", "stringByAppendingString:", @"Clowns will eat me")
 ```
